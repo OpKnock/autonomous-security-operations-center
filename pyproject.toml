@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autonomous-soc"
+version = "0.1.0"
+description = "Autonomous Security Operations Center (SOAR) platform - log ingestion, correlation, triage, response, incident management"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+soc-dashboard = "soc.dashboard:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["soc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
